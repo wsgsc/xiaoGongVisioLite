@@ -49,8 +49,8 @@ ARM64/
 *.opensdf
 *.log
 
-# Generated test output; keep test sources and fixtures
-tests/artifacts/
+# Local tests, fixtures and generated test output
+/tests/
 
 # Python caches and virtual environments
 __pycache__/
