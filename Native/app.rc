@@ -1,0 +1,29 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP ICON "../xiaoGongVS.ico"
+IDR_READER RCDATA "ReaderPayload.exe"
+#ifdef _DEBUG
+IDR_READER_SYMBOLS RCDATA "ReaderPayload.pdb"
+#endif
+
+1 VERSIONINFO
+ FILEVERSION 1,1,2,0
+ PRODUCTVERSION 1,1,2,0
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "FileDescription", "小龚VisioLite\0"
+            VALUE "ProductName", "小龚VisioLite\0"
+            VALUE "FileVersion", "1.1.2.0\0"
+            VALUE "ProductVersion", "1.1.2.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

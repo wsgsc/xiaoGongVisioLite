@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="xiaoGongVS.vcxproj" Id="eb36d7f4-f1af-46ac-85f8-0244ab327b17">
+    <Platform Solution="*|x86" Project="Win32" />
+  </Project>
+</Solution>
