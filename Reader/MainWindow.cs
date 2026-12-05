@@ -34,7 +34,7 @@ namespace XiaoGong
         readonly TextBox xInput = new TextBox(), yInput = new TextBox();
         readonly TextBox search = new TextBox { Width = 170, VerticalContentAlignment = VerticalAlignment.Center, ToolTip = "查找当前页面的图形文字，Enter 查找下一个" };
         readonly TextBlock zoomText = new TextBlock { Text = "100%", Width = 55, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        readonly ScrollViewer scroll = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Background = ColorBrush("#E9EEF5"), Focusable = false };
+        readonly ScrollViewer scroll = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Background = ColorBrush("#E9EEF5"), Focusable = true };
         readonly Grid stage = new Grid { Margin = new Thickness(36), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         readonly Stack<EditRecord> undo = new Stack<EditRecord>(), redo = new Stack<EditRecord>();
         readonly StackPanel inspector = new StackPanel { Margin = new Thickness(20) };
@@ -299,7 +299,10 @@ namespace XiaoGong
                 Left = previousBounds.Left; Top = previousBounds.Top; Width = previousBounds.Width; Height = previousBounds.Height;
                 WindowState = previousWindowState;
             }
-            RefreshInspector(); Focus(); UpdateLayout(); Fit();
+            RefreshInspector(); UpdateLayout(); Fit();
+            // The previous focus target may have been hidden or detached above.
+            // Keep keyboard input (including Escape/F11) on the visible canvas.
+            scroll.Focus();
         }
         void Fit() { if (paper != null) { SetZoom(Math.Min(Math.Max(100, scroll.ActualWidth - 92) / paper.Width, Math.Max(100, scroll.ActualHeight - 92) / paper.Height)); CenterPage(); } }
         void OnWheel(object sender, MouseWheelEventArgs e)
